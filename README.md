@@ -134,6 +134,9 @@ Helm wraps this file as a PrometheusRule and `promtool` tests the same file.
   These settings suit a single-user lab.
 - With no request samples, the request-based SLIs are unavailable.
   A separate target alert detects loss of all healthy brewq scrapes.
+- Argo CD deploys the alert rules, dashboards and Prometheus settings on
+  `main`, so `main` only accepts pull requests with a passing `lint`,
+  the owner's included.
 
 Run `make lint` with Helm 4.3.2, kubeconform 0.8.0, promtool 3.16.0 and
 jq. It renders both charts, validates the manifests and checks the
